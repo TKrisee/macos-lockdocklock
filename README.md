@@ -5,7 +5,7 @@
 A menu bar app that keeps the macOS Dock on one display.
 
 macOS moves the Dock to another display when you push the pointer against that
-display's Dock edge. LockDockLock holds the pointer 2 points away from that edge
+display's Dock edge. LockDockLock stops the pointer 2 points short of that edge
 on every display except the one you chose, so the push never happens. If the Dock
 still ends up elsewhere (after waking, reconnecting a display or restarting the
 Dock), the app brings it back by briefly pushing the pointer against the right

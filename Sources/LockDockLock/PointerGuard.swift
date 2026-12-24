@@ -98,14 +98,11 @@ final class PointerGuard: @unchecked Sendable {
         if ignore { return false }
         guard let corrected else { return true }
 
-        // Applications see the event's location, but the pointer itself has
-        // already moved, so both need correcting.
+        // Changing the event is enough. Don't also warp the pointer: macOS drops
+        // mouse input after a warp, so the pointer would stick to the edge.
         event.location = corrected
         event.setIntegerValueField(.mouseEventDeltaX, value: 0)
         event.setIntegerValueField(.mouseEventDeltaY, value: 0)
-        CGWarpMouseCursorPosition(corrected)
-        // Without this, macOS ignores the mouse for 0.25s after a warp.
-        CGAssociateMouseAndMouseCursorPosition(1)
         return true
     }
 }
